@@ -1,0 +1,207 @@
+/* Core Styling Rules */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1a1a1e;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.todo-container {
+    background-color: #232329;
+    border-radius: 16px;
+    padding: 30px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #2e2e36;
+}
+
+h2 {
+    font-size: 1.3rem;
+    color: #00adb5;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Form Styles */
+#todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+    background-color: #1c1c22;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #2e2e36;
+}
+
+.input-row input {
+    width: 100%;
+    padding: 12px;
+    background-color: #2a2a32;
+    border: 1px solid #3e3e46;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.input-row input:focus {
+    border-color: #00adb5;
+}
+
+.datetime-row {
+    display: flex;
+    gap: 10px;
+}
+
+/* Datetime-local native calendar icon color helper */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.add-btn {
+    padding: 0 20px;
+    background-color: #00adb5;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.add-btn:hover { background-color: #008f96; }
+
+/* Task List Item Render Pipeline Elements */
+.task-list-wrapper {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.task-list-wrapper::-webkit-scrollbar { width: 6px; }
+.task-list-wrapper::-webkit-scrollbar-thumb { background: #3e3e46; border-radius: 4px; }
+
+#task-list { list-style: none; }
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1c1c22;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+/* Completed Structural Layout Shift Class */
+.task-item.completed {
+    opacity: 0.5;
+    background-color: #15151a;
+    border-color: transparent;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+/* Custom Checkbox Design matching theme */
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #00adb5;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.task-item.completed .checkbox {
+    background-color: #00adb5;
+}
+
+.task-item.completed .checkbox::after {
+    content: "✓";
+    color: #111;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.task-text {
+    font-size: 1rem;
+    color: #fff;
+    outline: none;
+    word-break: break-word;
+}
+
+/* Editable mode visual focus cue */
+.task-text[contenteditable="true"] {
+    border-bottom: 1px dashed #00adb5;
+    background-color: #2a2a32;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.task-date {
+    font-size: 0.75rem;
+    color: #ff9f43;
+}
+
+/* Operational Panel Layout */
+.task-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.edit-btn { background-color: #3e3e46; color: #fff; }
+.edit-btn:hover { background-color: #4e4e58; }
+
+.delete-btn { background-color: #ee5253; color: #fff; }
+.delete-btn:hover { background-color: #d63838; }

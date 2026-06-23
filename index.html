@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do Web App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="todo-container">
+        <h2>Task 04: To-Do App</h2>
+        
+        <form id="todo-form">
+            <div class="input-row">
+                <input type="text" id="task-input" placeholder="What needs to be done?" required />
+            </div>
+            <div class="input-row datetime-row">
+                <input type="datetime-local" id="task-datetime" required />
+                <button type="submit" class="add-btn">Add Task</button>
+            </div>
+        </form>
+
+        <div class="task-list-wrapper">
+            <ul id="task-list">
+                </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
